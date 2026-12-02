@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finora — Shipments</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandmark">F</div> FINORA</div>
+  <div class="navlabel">Workspace</div>
+  <nav class="nav">
+    <button data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="transactions"><span class="ico">↔</span>Transactions</button>
+    <button data-page="accounts"><span class="ico">▣</span>Accounts</button>
+    <button data-page="trades"><span class="ico">⇄</span>Trade Management</button>
+    <button class="active" data-page="shipments"><span class="ico">▤</span>Shipments</button>
+    <button data-page="assets"><span class="ico">◈</span>Assets</button>
+    <button data-page="reports"><span class="ico">▥</span>Reports</button>
+  </nav>
+  <div class="navlabel">System</div>
+  <nav class="nav"><button data-page="settings"><span class="ico">⚙</span>Settings</button></nav>
+  <div class="sidefoot">FINORA PLATFORM<br>Finance & Corporate Logistics<br><br>Prototype · Demo data</div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:13px"><button class="mobilemenu" id="mobilemenu">☰</button><div class="crumb">Workspace / <strong id="pagecrumb">Shipments</strong></div></div>
+  <div class="topright"><span class="status" id="connection">● DEMO MODE</span><div class="avatar">AD</div></div>
+</header>
+<div class="content">
+<section class="section active" id="page-shipments">
+ <div class="heading"><div><h1>Shipments</h1><div class="sub">Track delivery progress and shipment status.</div></div><button class="btn" onclick="openModal('shipment')">＋ Add shipment</button></div>
+ <div class="card tablecard"><div class="cardtitle"><h3>Shipment tracking</h3><span>Live status management (demo)</span></div><div class="tablewrap"><table><thead><tr><th>Shipment ref.</th><th>Trade</th><th>Origin</th><th>Destination</th><th>ETA</th><th>Status</th><th>Update</th></tr></thead><tbody id="shipmentsRows"></tbody></table></div></div>
+</section>
+</div></main></div>
+
+<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Add record</h2><button class="close" onclick="closeModal()">✕</button></div><form id="recordForm"><div class="formgrid" id="formFields"></div><div class="modalactions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn" type="submit">Save record</button></div></form></div></div>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>

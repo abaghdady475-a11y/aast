@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finora — Dashboard</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandmark">F</div> FINORA</div>
+  <div class="navlabel">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="transactions"><span class="ico">↔</span>Transactions</button>
+    <button data-page="accounts"><span class="ico">▣</span>Accounts</button>
+    <button data-page="trades"><span class="ico">⇄</span>Trade Management</button>
+    <button data-page="shipments"><span class="ico">▤</span>Shipments</button>
+    <button data-page="assets"><span class="ico">◈</span>Assets</button>
+    <button data-page="reports"><span class="ico">▥</span>Reports</button>
+  </nav>
+  <div class="navlabel">System</div>
+  <nav class="nav"><button data-page="settings"><span class="ico">⚙</span>Settings</button></nav>
+  <div class="sidefoot">FINORA PLATFORM<br>Finance & Corporate Logistics<br><br>Prototype · Demo data</div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:13px"><button class="mobilemenu" id="mobilemenu">☰</button><div class="crumb">Workspace / <strong id="pagecrumb">Dashboard</strong></div></div>
+  <div class="topright"><span class="status" id="connection">● DEMO MODE</span><div class="avatar">AD</div></div>
+</header>
+<div class="content">
+<section class="section active" id="page-dashboard">
+  <div class="heading"><div><h1>Good morning, Admin</h1><div class="sub">Here’s your company’s financial and logistics overview.</div></div><button class="btn" onclick="openModal('transaction')">＋ New transaction</button></div>
+  <div class="grid stats">
+    <div class="card"><div class="stathead">Total balance <span class="staticon">▣</span></div><div class="value" id="totalBalance">$248,560.00</div><div class="delta">Across all accounts</div></div>
+    <div class="card"><div class="stathead">Total revenue <span class="staticon">↗</span></div><div class="value" id="totalRevenue">$86,420.00</div><div class="delta">Recorded income</div></div>
+    <div class="card"><div class="stathead">Total expenses <span class="staticon">↘</span></div><div class="value" id="totalExpenses">$32,840.00</div><div class="delta negative">Recorded outflow</div></div>
+    <div class="card"><div class="stathead">Active shipments <span class="staticon">▤</span></div><div class="value" id="activeShipments">12</div><div class="delta">In transit or processing</div></div>
+  </div>
+  <div class="grid cols">
+    <div class="card"><div class="cardtitle"><h3>Cash flow overview</h3><span>Last 6 months</span></div><div class="chart" id="cashchart"></div></div>
+    <div class="card"><div class="cardtitle"><h3>Expense breakdown</h3><span>This period</span></div><div class="donutwrap"><div class="donut"></div><div class="legend"><div><i style="background:#4169e1"></i>Operations · 48%</div><div><i style="background:#21b6c7"></i>Logistics · 28%</div><div><i style="background:#f0b74e"></i>Payroll · 14%</div><div><i style="background:#e7ebf3"></i>Other · 10%</div></div></div></div>
+  </div>
+  <div class="card tablecard"><div class="cardtitle"><h3>Recent transactions</h3><button class="btn secondary small" onclick="navigate('transactions')">View all →</button></div><div class="tablewrap"><table><thead><tr><th>Reference</th><th>Description</th><th>Category</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+  <div class="grid bottomgrid">
+    <div class="card"><div class="cardtitle"><h3>Shipment activity</h3><button class="btn secondary small" onclick="navigate('shipments')">View all →</button></div><div id="dashboardShipments"></div></div>
+    <div class="card"><div class="cardtitle"><h3>Portfolio snapshot</h3><button class="btn secondary small" onclick="navigate('assets')">View assets →</button></div><div id="dashboardAssets"></div></div>
+  </div>
+</section>
+</div></main></div>
+
+<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Add record</h2><button class="close" onclick="closeModal()">✕</button></div><form id="recordForm"><div class="formgrid" id="formFields"></div><div class="modalactions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn" type="submit">Save record</button></div></form></div></div>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>

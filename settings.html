@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finora — Settings</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandmark">F</div> FINORA</div>
+  <div class="navlabel">Workspace</div>
+  <nav class="nav">
+    <button data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="transactions"><span class="ico">↔</span>Transactions</button>
+    <button data-page="accounts"><span class="ico">▣</span>Accounts</button>
+    <button data-page="trades"><span class="ico">⇄</span>Trade Management</button>
+    <button data-page="shipments"><span class="ico">▤</span>Shipments</button>
+    <button data-page="assets"><span class="ico">◈</span>Assets</button>
+    <button data-page="reports"><span class="ico">▥</span>Reports</button>
+  </nav>
+  <div class="navlabel">System</div>
+  <nav class="nav"><button class="active" data-page="settings"><span class="ico">⚙</span>Settings</button></nav>
+  <div class="sidefoot">FINORA PLATFORM<br>Finance & Corporate Logistics<br><br>Prototype · Demo data</div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:13px"><button class="mobilemenu" id="mobilemenu">☰</button><div class="crumb">Workspace / <strong id="pagecrumb">Settings</strong></div></div>
+  <div class="topright"><span class="status" id="connection">● DEMO MODE</span><div class="avatar">AD</div></div>
+</header>
+<div class="content">
+<section class="section active" id="page-settings">
+ <div class="heading"><div><h1>Settings</h1><div class="sub">Configure your workspace connection.</div></div></div>
+ <div class="card"><h3 style="margin-top:0">Supabase connection</h3><p class="sub">This prototype currently stores changes in this browser. To connect a real Supabase project, add your project URL and anon key in the configuration section described in README.md.</p><p><span class="pill amber">Not connected</span></p><button class="btn secondary" onclick="toast('See README.md for Supabase connection steps.')">Connection instructions</button></div>
+ <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Demo data</h3><p class="sub">Reset this browser’s local demo records to the original sample dataset.</p><button class="btn secondary" onclick="resetData()">Reset demo data</button></div>
+</section>
+</div></main></div>
+
+<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Add record</h2><button class="close" onclick="closeModal()">✕</button></div><form id="recordForm"><div class="formgrid" id="formFields"></div><div class="modalactions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn" type="submit">Save record</button></div></form></div></div>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
